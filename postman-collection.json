@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "AI Interview Assistant API",
+    "description": "Complete API collection for the AI Interview Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Question Set Management",
+      "item": [
+        {
+          "name": "Create Question Set",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interviewerId\": \"interviewer1\",\n  \"questions\": [\n    {\n      \"difficulty\": \"easy\",\n      \"question\": \"What is JavaScript hoisting?\",\n      \"keywords\": [\"hoisting\", \"var\", \"let\", \"const\", \"scope\"],\n      \"maxScore\": 10\n    },\n    {\n      \"difficulty\": \"easy\",\n      \"question\": \"Explain the difference between == and === in JavaScript.\",\n      \"keywords\": [\"equality\", \"strict\", \"type\", \"coercion\"],\n      \"maxScore\": 10\n    },\n    {\n      \"difficulty\": \"medium\",\n      \"question\": \"What are closures in JavaScript?\",\n      \"keywords\": [\"closure\", \"scope\", \"function\", \"lexical\", \"inner\"],\n      \"maxScore\": 10\n    },\n    {\n      \"difficulty\": \"medium\",\n      \"question\": \"Explain event delegation in JavaScript.\",\n      \"keywords\": [\"delegation\", \"event\", \"bubbling\", \"parent\", \"child\"],\n      \"maxScore\": 10\n    },\n    {\n      \"difficulty\": \"hard\",\n      \"question\": \"What is the Event Loop in JavaScript?\",\n      \"keywords\": [\"event loop\", \"call stack\", \"callback\", \"queue\", \"async\"],\n      \"maxScore\": 10\n    },\n    {\n      \"difficulty\": \"hard\",\n      \"question\": \"Explain prototypal inheritance in JavaScript.\",\n      \"keywords\": [\"prototype\", \"inheritance\", \"__proto__\", \"constructor\", \"chain\"],\n      \"maxScore\": 10\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/create-question-set",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "create-question-set"]
+            }
+          }
+        },
+        {
+          "name": "Add Questions to Existing Set",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"difficulty\": \"easy\",\n      \"question\": \"What is a promise in JavaScript?\",\n      \"keywords\": [\"promise\", \"async\", \"resolve\", \"reject\", \"then\"],\n      \"maxScore\": 10\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/add-question/:interviewCode",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "add-question", ":interviewCode"],
+              "variable": [
+                {
+                  "key": "interviewCode",
+                  "value": "ABC123"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Questions by Code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/api/questions/:interviewCode",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "questions", ":interviewCode"],
+              "variable": [
+                {
+                  "key": "interviewCode",
+                  "value": "ABC123"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidate Management",
+      "item": [
+        {
+          "name": "Upload Resume",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": "/path/to/resume.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/upload-resume",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "upload-resume"]
+            }
+          }
+        },
+        {
+          "name": "Save Candidate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interviewCode\": \"ABC123\",\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"1234567890\",\n  \"status\": \"in_progress\",\n  \"resumeText\": \"Full resume text here...\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/candidate/save",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "candidate", "save"]
+            }
+          }
+        },
+        {
+          "name": "Submit Answer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": \"candidate-uuid-here\",\n  \"questionId\": \"question-uuid-here\",\n  \"answer\": \"Hoisting is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution. Variables declared with var are hoisted and initialized with undefined, while let and const are hoisted but not initialized.\",\n  \"difficulty\": \"easy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/submit-answer",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "submit-answer"]
+            }
+          }
+        },
+        {
+          "name": "Get Candidates by Interview Code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/api/candidates/:interviewCode",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "candidates", ":interviewCode"],
+              "variable": [
+                {
+                  "key": "interviewCode",
+                  "value": "ABC123"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Candidate Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/api/candidate/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "candidate", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "candidate-uuid"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Complete Candidate Interview",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/candidate/:id/complete",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "candidate", ":id", "complete"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "candidate-uuid"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Session Management",
+      "item": [
+        {
+          "name": "Save Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": \"candidate-uuid\",\n  \"currentQuestionIndex\": 2,\n  \"selectedQuestions\": [\"q1-uuid\", \"q2-uuid\", \"q3-uuid\"],\n  \"timerRemaining\": 120\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/session/save",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "session", "save"]
+            }
+          }
+        },
+        {
+          "name": "Get Session",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/api/session/:candidateId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "session", ":candidateId"],
+              "variable": [
+                {
+                  "key": "candidateId",
+                  "value": "candidate-uuid"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Session",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:3001/api/session/:candidateId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "session", ":candidateId"],
+              "variable": [
+                {
+                  "key": "candidateId",
+                  "value": "candidate-uuid"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "health"]
+        }
+      }
+    }
+  ]
+}
